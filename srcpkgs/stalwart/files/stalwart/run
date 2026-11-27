@@ -1,0 +1,10 @@
+#!/bin/sh
+exec 2>&1
+
+export USER=_stalwart
+export HOME=/var/lib/stalwart
+export STALWART_CONF=/etc/stalwart/config.json
+export STALWART_ARGS=""
+
+cd "$HOME" || exit 1
+exec chpst -u _stalwart:_stalwart stalwart --config "$STALWART_CONF" $STALWART_ARGS

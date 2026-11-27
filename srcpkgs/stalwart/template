@@ -1,0 +1,29 @@
+# Template file for 'stalwart'
+pkgname=stalwart
+version=1.2.1
+revision=1
+build_style=cargo
+short_desc="All-in-one Mail & Collaboration server"
+configure_args="--bin stalwart --no-default-features --features mysql"
+hostmakedepends="pkg-config"
+makedepends="openssl-devel libzstd-devel"
+license="AGPL-3.0-only"
+homepage="https://stalw.art"
+distfiles="https://github.com/stalwartlabs/stalwart/archive/refs/tags/v${version}.tar.gz"
+checksum=9597f6d746718b4277c1cd13bfac6218979c1eccaa10d88ac00534e1689a9433
+
+system_accounts="_stalwart"
+_stalwart_homedir="/var/lib/stalwart"
+make_dirs="
+	${_stalwart_homedir} 0750 _stalwart _stalwart
+	/var/log/stalwart 0750 _stalwart _stalwart
+	/etc/stalwart 0750 _stalwart _stalwart
+"
+
+do_install() {
+	vbin target/${RUST_TARGET}/release/stalwart
+}
+
+post_install() {
+	vsv stalwart
+}
